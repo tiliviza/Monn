@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Товар — Monn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playwrite+AU+SA&family=Raleway:wght@100..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="page-product">
+
+  <main>
+
+    <nav class="breadcrumb" id="breadcrumb">
+      <a href="index.html">Главная</a>
+      <span>›</span>
+      <a href="catalog.html">Каталог</a>
+      <span>›</span>
+      <span id="bcName">Товар</span>
+    </nav>
+
+    <div class="product-info">
+      <h1 class="product-info__name" id="productName">—</h1>
+      <p class="product-info__price" id="productPrice">—</p>
+      <p class="product-info__stock" id="productStock"></p>
+      <div class="product-info__specs" id="productSpecs"></div>
+
+      <div id="sizeBlock" style="display:none">
+        <p class="product-info__label">Размер</p>
+        <div class="size-grid" id="sizeGrid"></div>
+      </div>
+
+      <div>
+        <p class="product-info__label">Количество</p>
+        <div class="qty-row">
+          <button class="qty-btn" id="qtyMinus">−</button>
+          <span class="qty-display" id="qtyDisplay">1</span>
+          <button class="qty-btn" id="qtyPlus">+</button>
+        </div>
+      </div>
+
+      <button class="cart-btn" id="cartBtn" disabled>
+        Выберите размер
+      </button>
+
+      <div class="accordion" id="accordion"></div>
+    </div>
+
+    </div>
+
+    <h2 class="together-title" id="togetherTitle" style="display:none">
+      Покупают вместе с
+    </h2>
+    <section class="product-grid" id="togetherGrid"></section>
+
+  </main>
+
+  <script src="product.js"></script>
+  <script src="shared.js"></script>
+</body>
+
+</html>

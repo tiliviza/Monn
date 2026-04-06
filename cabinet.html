@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monn — Личный кабинет</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playwrite+AU+SA&family=Raleway:wght@100..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="page-cabinet">
+
+  <div class="cabinet-container">
+
+    <h2 class="center-title">ЛИЧНЫЙ КАБИНЕТ</h2>
+
+    <div class="cabinet-top">
+      <p id="userPhone" class="cabinet-phone"></p>
+      <button class="cabinet-btn--logout" id="logoutBtn">Выйти</button>
+    </div>
+
+    <div class="cabinet-row">
+
+      <div class="cabinet-section">
+        <h3>Личные данные</h3>
+        <label>ФИО *</label>
+        <input class="cabinet-input" type="text" placeholder="Иван Иванов">
+        <label>Email</label>
+        <input class="cabinet-input" type="email" placeholder="example@mail.com">
+        <label>Дата рождения</label>
+        <input class="cabinet-input" type="text" placeholder="дд.мм.гггг">
+        <button class="cabinet-btn">Сохранить</button>
+      </div>
+
+      <div class="cabinet-section">
+        <h3>Адрес доставки</h3>
+        <label>Город</label>
+        <input class="cabinet-input" type="text">
+        <label>Индекс</label>
+        <input class="cabinet-input" type="text">
+        <label>Улица</label>
+        <input class="cabinet-input" type="text">
+        <label>Дом</label>
+        <input class="cabinet-input" type="text">
+        <label>Квартира</label>
+        <input class="cabinet-input" type="text">
+        <button class="cabinet-btn">Сохранить</button>
+      </div>
+
+    </div>
+
+    <div class="cabinet-bottom">
+
+      <div class="cabinet-section">
+        <h3>Привязанные карты</h3>
+        <button class="cabinet-btn">+ Привязать карту</button>
+      </div>
+
+      <div class="cabinet-section">
+        <h3>Активные заказы</h3>
+        <p>Активных заказов нет</p>
+      </div>
+
+      <div class="cabinet-section">
+        <h3>История покупок</h3>
+        <p>Покупок пока нет</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="cabinet.js"></script>
+  <script src="shared.js"></script>
+</body>
+
+</html>

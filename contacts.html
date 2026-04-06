@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Playwrite+AU+SA&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+</head>
+
+<body class="page-contacts">
+
+
+
+    <main>
+        <h2 class="center-title">КОНТАКТЫ</h2>
+        <div class="contacts-banner"></div>
+        <div class="contacts-block">
+
+            <h2 class="left-title">СЛУЖБА ПОДДЕРЖКИ</h2>
+
+            <a href="tel:+79999999999">8 (999) 999-99-99</a>
+
+            <p>Звонок бесплатный, ежедневно с 7:00 до 24:00 по мск</p>
+
+            <a href="/cdn-cgi/l/email-protection#aac7c5c4c4eac7cbc3c684c9c5c7">Email: <span class="__cf_email__"
+                    data-cfemail="472a282929072a262e2b6924282a">Monn@mail.com</span></a>
+
+            <p>По вопросам производственного сотрудничества:</p>
+            <a href="/cdn-cgi/l/email-protection#3a494f4a4a56535f48497a595354545b575554545c5b495253555414595557">
+                <span class="__cf_email__"
+                    data-cfemail="ddaea8adadb1b4b8afae9dbeb4b3b3bcb0b2b3b3bbbcaeb5b4b2b3f3beb2b0">Monn@mail.com</span>
+            </a>
+
+            <h2 class="left-title">ОФИС MONN</h2>
+
+            <p>191040, Лиговский проспект, 30 . ТЦ Галерея, 3 -й этаж</p>
+
+            <br>
+            <p>Не нашли, что искали? Свяжитесь с нами</p>
+
+            <a href="tel:+79999999999">8 (999) 999-99-99</a>
+            <a href="/cdn-cgi/l/email-protection#573a383939173a363e3b7934383a"><span class="__cf_email__"
+                    data-cfemail="cea3a1a0a08ea3afa7a2e0ada1a3">Monn@mail.com</span></a>
+
+        </div>
+
+
+        <div class="contacts-feedback">
+            <h2 class="left-title">НАПИШИТЕ НАМ</h2>
+
+            <div class="form-group">
+                <label for="contactName">Ваше имя</label>
+                <input type="text" id="contactName" placeholder="Лилия Лилина">
+                <span class="error-msg" id="nameError">Пожалуйста, введите ваше имя</span>
+            </div>
+
+            <div class="form-group">
+                <label for="contactEmail">Email</label>
+                <input type="email" id="contactEmail" placeholder="example@mail.com">
+                <span class="error-msg" id="emailError">Введите корректный email</span>
+            </div>
+
+            <div class="form-group">
+                <label for="contactPhone">Телефон</label>
+                <input type="tel" id="contactPhone" placeholder="+7 (___) ___-__-__">
+            </div>
+
+            <div class="form-group">
+                <label for="contactMessage">Сообщение</label>
+                <textarea id="contactMessage" placeholder="Опишите ваш вопрос..."></textarea>
+                <span class="error-msg" id="messageError">Пожалуйста, напишите сообщение</span>
+            </div>
+
+            <div class="form-checkbox">
+                <input type="checkbox" id="contactAgree">
+                <label for="contactAgree">Я согласен(а) с обработкой персональных данных</label>
+            </div>
+            <span class="error-msg-agree" id="agreeError">Необходимо согласие на обработку данных</span>
+            <button class="form-submit" id="contactSubmit">Отправить</button>
+
+            <p class="form-success" id="formSuccess">
+                ✓ Сообщение отправлено! Мы свяжемся с вами в ближайшее время.
+            </p>
+        </div>
+
+
+        <div class="contacts-map-wrap">
+            <h2 class="left-title" style="margin-top:50px;">КАК НАС НАЙТИ</h2>
+            <div id="contactMap" class="contacts-map"></div>
+        </div>
+
+    </main>
+
+    <script src="contacts.js"></script>
+    <script src="shared.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var lat = 59.9285, lng = 30.3605;
+
+            var map = L.map('contactMap').setView([lat, lng], 18);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            }).addTo(map);
+
+            var icon = L.divIcon({
+                html: '<div style="background:#97182d;width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);"></div>',
+                iconSize: [18, 18],
+                iconAnchor: [9, 9],
+                className: ''
+            });
+
+            L.marker([lat, lng], { icon }).addTo(map)
+                .bindPopup('<strong>Monn</strong><br>ТЦ Галерея, Лиговский пр. 30, 3 этаж')
+                .openPopup();
+        });
+    </script>
+
+</body>
+
+</html>

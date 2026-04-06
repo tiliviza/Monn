@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оформление заказа — Monn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playwrite+AU+SA&family=Raleway:wght@100..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="page-checkout">
+
+  
+
+  <main>
+    <h2 class="center-title">ОФОРМЛЕНИЕ ЗАКАЗА</h2>
+
+    <div class="checkout-layout">
+
+      
+      <div class="checkout-form">
+
+        
+        <div class="checkout-section">
+          <h3 class="checkout-section__title">1. Контактные данные</h3>
+          <div class="checkout-row">
+            <div class="checkout-field">
+              <label class="checkout-label">Имя *</label>
+              <input type="text" class="checkout-input" id="chkName" placeholder="Лилия Лилина">
+              <span class="checkout-error" id="chkNameErr">Введите имя</span>
+            </div>
+            <div class="checkout-field">
+              <label class="checkout-label">Телефон *</label>
+              <input type="tel" class="checkout-input" id="chkPhone" placeholder="+7 (___) ___-__-__">
+              <span class="checkout-error" id="chkPhoneErr">Введите телефон</span>
+            </div>
+          </div>
+          <div class="checkout-field">
+            <label class="checkout-label">Email</label>
+            <input type="email" class="checkout-input" id="chkEmail" placeholder="example@mail.com">
+          </div>
+        </div>
+
+        
+        <div class="checkout-section">
+          <h3 class="checkout-section__title">2. Способ доставки</h3>
+          <div class="checkout-delivery-options">
+            <label class="checkout-radio">
+              <input type="radio" name="delivery" value="pickup" checked>
+              <div class="checkout-radio__content">
+                <span class="checkout-radio__title"><i class="fas fa-store"></i> Самовывоз</span>
+                <span class="checkout-radio__desc">ТЦ Галерея, Лиговский пр., 30, 3 этаж · Бесплатно</span>
+              </div>
+            </label>
+            <label class="checkout-radio">
+              <input type="radio" name="delivery" value="courier">
+              <div class="checkout-radio__content">
+                <span class="checkout-radio__title"><i class="fas fa-truck"></i> Курьер</span>
+                <span class="checkout-radio__desc">Доставка по городу · 300 руб.</span>
+              </div>
+            </label>
+            <label class="checkout-radio">
+              <input type="radio" name="delivery" value="cdek">
+              <div class="checkout-radio__content">
+                <span class="checkout-radio__title"><i class="fas fa-box"></i> СДЭК</span>
+                <span class="checkout-radio__desc">Пункт выдачи или курьер · от 250 руб.</span>
+              </div>
+            </label>
+          </div>
+
+          
+          <div class="checkout-address" id="addressBlock" style="display:none;">
+            <div class="checkout-field">
+              <label class="checkout-label">Город *</label>
+              <input type="text" class="checkout-input" id="chkCity" placeholder="Санкт-Петербург">
+            </div>
+            <div class="checkout-row">
+              <div class="checkout-field">
+                <label class="checkout-label">Улица *</label>
+                <input type="text" class="checkout-input" id="chkStreet" placeholder="ул. Примерная">
+              </div>
+              <div class="checkout-field" style="max-width:100px;">
+                <label class="checkout-label">Дом</label>
+                <input type="text" class="checkout-input" id="chkHouse" placeholder="1">
+              </div>
+              <div class="checkout-field" style="max-width:80px;">
+                <label class="checkout-label">Кв.</label>
+                <input type="text" class="checkout-input" id="chkFlat" placeholder="10">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="checkout-section">
+          <h3 class="checkout-section__title">3. Способ оплаты</h3>
+          <div class="checkout-delivery-options">
+            <label class="checkout-radio">
+              <input type="radio" name="payment" value="card" checked>
+              <div class="checkout-radio__content">
+                <span class="checkout-radio__title"><i class="fas fa-credit-card"></i> Картой онлайн</span>
+                <span class="checkout-radio__desc">Visa, Mastercard, Мир · Скидка 5%</span>
+              </div>
+            </label>
+            <label class="checkout-radio">
+              <input type="radio" name="payment" value="qr">
+              <div class="checkout-radio__content">
+                <span class="checkout-radio__title"><i class="fas fa-qrcode"></i> QR-код (СБП)</span>
+                <span class="checkout-radio__desc">Система быстрых платежей · Скидка 5%</span>
+              </div>
+            </label>
+            <label class="checkout-radio">
+              <input type="radio" name="payment" value="cash">
+              <div class="checkout-radio__content">
+                <span class="checkout-radio__title"><i class="fas fa-money-bill"></i> Наличными при получении</span>
+                <span class="checkout-radio__desc">Только при самовывозе или курьере</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        
+        <div class="checkout-section">
+          <h3 class="checkout-section__title">4. Комментарий к заказу</h3>
+          <textarea class="checkout-input checkout-textarea" id="chkComment"
+            placeholder="Пожелания по упаковке, удобное время доставки..."></textarea>
+        </div>
+
+      </div>
+
+      
+      <div class="checkout-summary">
+        <div class="checkout-summary__inner">
+          <h3 class="checkout-summary__title">Ваш заказ</h3>
+          <div class="checkout-summary__items" id="checkoutItems">
+            
+          </div>
+          <div class="checkout-summary__divider"></div>
+          <div class="checkout-summary__row">
+            <span>Товары</span>
+            <span id="chkTotal">0 ₽</span>
+          </div>
+          <div class="checkout-summary__row" id="chkDeliveryRow">
+            <span>Доставка</span>
+            <span id="chkDelivery">Бесплатно</span>
+          </div>
+          <div class="checkout-summary__row checkout-summary__row--total">
+            <span>Итого</span>
+            <span id="chkFinal">0 ₽</span>
+          </div>
+          <div class="checkout-summary__discount" id="chkDiscount" style="display:none;">
+            <i class="fas fa-tag"></i> Скидка 5% при онлайн-оплате применена
+          </div>
+          <button class="checkout-submit" id="chkSubmit">
+            Подтвердить заказ
+          </button>
+          <p class="checkout-summary__note">
+            Нажимая кнопку, вы соглашаетесь с <a href="#">условиями оферты</a>
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  
+  <div id="chkSuccessModal" class="checkout-success-modal">
+    <div class="checkout-success-modal__box">
+      <div class="checkout-success-modal__icon"><i class="fas fa-check-circle"></i></div>
+      <h2>Заказ оформлен!</h2>
+      <p>Спасибо за покупку. Мы свяжемся с вами в ближайшее время для подтверждения.</p>
+      <p class="checkout-success-modal__num" id="chkOrderNum"></p>
+      <a href="Главная.html" class="checkout-submit" style="display:inline-block;text-decoration:none;margin-top:16px;">
+        На главную
+      </a>
+    </div>
+  </div>
+
+  <script src="checkout.js"></script>
+  <script src="shared.js"></script>
+</body>
+
+</html>

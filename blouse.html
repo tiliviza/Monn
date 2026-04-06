@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Блузка — Monn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playwrite+AU+SA:ital,wght@0,100..400;1,100..400&family=Raleway:wght@100..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="page-product">
+
+  <main>
+
+    <div class="product-layout">
+
+      <div class="product-gallery">
+        <div class="product-gallery__thumbs">
+          <img class="product-gallery__thumb active" src="images/blouse.jpg" alt="Блузка — вид 1"
+            onclick="setMainImage(this)">
+          <img class="product-gallery__thumb" src="images/blouse1.jpg" alt="Блузка — вид 2"
+            onclick="setMainImage(this)">
+          <img class="product-gallery__thumb" src="images/blouse2.jpg" alt="Блузка — вид 3"
+            onclick="setMainImage(this)">
+        </div>
+        <img class="product-gallery__main" id="mainImage" src="images/blouse.jpg" alt="Блузка">
+      </div>
+
+      <div class="product-info">
+
+        <h1 class="product-info__name">Блузка</h1>
+
+        <p class="product-info__price">4 000 руб.</p>
+
+        <p class="product-info__stock product-info__stock--yes">✓ В наличии</p>
+
+        <div class="product-info__specs">
+          <strong>Материал:</strong> 100% вискоза<br>
+          <strong>Тип:</strong> Лёгкая блузка<br>
+          <strong>Уход:</strong> Стирка при 30°C, деликатный отжим<br>
+          <strong>Страна:</strong> Россия
+        </div>
+
+        <div>
+          <p class="product-info__label">Цвет: <strong id="colorLabel">Белый</strong></p>
+          <div class="color-swatches">
+            <div class="color-swatch active" style="background:#000000;" title="Чёрный"
+              onclick="selectColor(this, 'Чёрный')"></div>
+            <div class="color-swatch" style="background:#ffffff;" title="Белый" onclick="selectColor(this, 'Белый')">
+            </div>
+            <div class="color-swatch" style="background:#f8f2df;" title="Бежевый"
+              onclick="selectColor(this, 'Бежевый')"></div>
+          </div>
+        </div>
+
+        <div>
+          <p class="product-info__label">Размер</p>
+          <div class="size-grid" id="sizeGrid">
+            <button class="size-btn" data-size="XS" onclick="selectSize(this)">XS</button>
+            <button class="size-btn" data-size="S" onclick="selectSize(this)">S</button>
+            <button class="size-btn" data-size="M" onclick="selectSize(this)">M</button>
+            <button class="size-btn" data-size="L" onclick="selectSize(this)">L</button>
+          </div>
+        </div>
+
+        <div>
+          <p class="product-info__label">Количество</p>
+          <div class="qty-row">
+            <button class="qty-btn" id="qtyMinus">−</button>
+            <span class="qty-display" id="qtyDisplay">1</span>
+            <button class="qty-btn" id="qtyPlus">+</button>
+          </div>
+        </div>
+
+        <button class="cart-btn" id="cartBtn" disabled>
+          Выберите размер
+        </button>
+
+        <div class="accordion">
+
+          <div class="accordion-item">
+            <div class="accordion-title">Состав и уход</div>
+            <div class="accordion-content">
+              <ul>
+                <li>100% полиэстер</li>
+                <li>Стирка при температуре не выше 30°C</li>
+                <li>Деликатный отжим</li>
+                <li>Не отбеливать</li>
+                <li>Сушить в расправленном виде</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-title">Доставка и оплата</div>
+            <div class="accordion-content">
+              <p><strong>Доставка:</strong></p>
+              <ul>
+                <li>Пункт выдачи</li>
+                <li>Курьером до двери</li>
+              </ul>
+              <p><strong>Оплата:</strong></p>
+              <ul>
+                <li>Картой онлайн</li>
+                <li>По QR-коду</li>
+                <li>-5% при оплате онлайн</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-title">Возврат</div>
+            <div class="accordion-content">
+              <p>Возврат и обмен в течение 14 дней при сохранении товарного вида и этикеток.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <h2 class="together-title" style="margin:50px 0 30px;">ФОТО ТОВАРА</h2>
+
+    <div class="photo-carousel">
+      <div class="photo-carousel__track-wrap">
+        <button class="photo-carousel__arrow photo-carousel__arrow--prev" id="carouselPrev">&#8592;</button>
+        <div class="photo-carousel__track" id="carouselTrack">
+          <div class="photo-carousel__slide">
+            <img src="images/blouse3.jpg" alt="Блузка — вид 1">
+          </div>
+          <div class="photo-carousel__slide">
+            <img src="images/blouse4.jpg" alt="Блузка — вид 2">
+          </div>
+          <div class="photo-carousel__slide">
+            <img src="images/blouse5.jpg" alt="Блузка — вид 3">
+          </div>
+          <div class="photo-carousel__slide">
+            <img src="images/blouse6.jpg" alt="Блузка — вид 4">
+          </div>
+          <div class="photo-carousel__slide">
+            <img src="images/blouse7.jpg" alt="Блузка — вид 5">
+          </div>
+        </div>
+        <button class="photo-carousel__arrow photo-carousel__arrow--next" id="carouselNext">&#8594;</button>
+      </div>
+      <div class="photo-carousel__dots" id="carouselDots"></div>
+    </div>
+
+    <h2 class="together-title">Покупают вместе с</h2>
+    <section class="product-grid">
+
+      <article class="product-card">
+        <a href="товар.html?id=джинсы">
+          <img class="product-card__image" src="images/jeans.jpg" alt="Джинсы">
+        </a>
+        <span class="product-card__title">Джинсы</span>
+        <span class="product-card__description">Плотный деним</span>
+        <span class="product-card__price">4 000 руб.</span>
+        <button class="product-card__button" data-name="Джинсы" data-color="Чёрный" data-size="M" data-price="4000"
+          data-image="images/jeans.jpg">
+          В корзину
+        </button>
+      </article>
+
+      <article class="product-card">
+        <a href="товар.html?id=юбка">
+          <img class="product-card__image" src="images/skirt.jpg" alt="Юбка">
+        </a>
+        <span class="product-card__title">Юбка</span>
+        <span class="product-card__description">Базовая юбка</span>
+        <span class="product-card__price">5 000 руб.</span>
+        <button class="product-card__button" data-name="Юбка" data-color="Чёрный" data-size="M" data-price="5000"
+          data-image="images/skirt.jpg">
+          В корзину
+        </button>
+      </article>
+
+      <article class="product-card">
+        <a href="товар.html?id=сумка">
+          <img class="product-card__image" src="images/bag.jpg" alt="Сумка">
+        </a>
+        <span class="product-card__title">Сумка</span>
+        <span class="product-card__description">Сумка-багет</span>
+        <span class="product-card__price">2 000 руб.</span>
+        <button class="product-card__button" data-name="Сумка" data-color="Чёрный" data-size="—" data-price="2000"
+          data-image="images/bag.webp">
+          В корзину
+        </button>
+      </article>
+
+    </section>
+
+  </main>
+
+  <section class="reviews">
+    <h2 class="reviews__title">Отзывы покупателей</h2>
+    <div class="reviews__grid">
+
+      <div class="review-card">
+        <div class="review-card__stars">★★★★★</div>
+        <p class="review-card__text">
+          Блузка просто невероятная! Ткань очень мягкая, приятная.
+          Заказала размер M — сидит идеально.
+        </p>
+        <div class="review-card__author">Анастасия Б.</div>
+        <div class="review-card__date">12 марта 2025</div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-card__stars">★★★★★</div>
+        <p class="review-card__text">
+          Очень нежная и женственная вещь. Цвет на фото соответствует
+          реальному. Очень довольна покупкой!
+        </p>
+        <div class="review-card__author">Виктория С.</div>
+        <div class="review-card__date">28 февраля 2025</div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-card__stars">★★★★★</div>
+        <p class="review-card__text">
+          Брала в подарок подруге — она в восторге! Качество на высоте,
+          упаковка красивая. Доставка пришла быстро. Буду рекомендовать
+          магазин всем знакомым, спасибо!
+        </p>
+        <div class="review-card__author">Полина Е.</div>
+        <div class="review-card__date">5 февраля 2025</div>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="blouse.js"></script>
+  <script src="shared.js"></script>
+</body>
+
+</html>
